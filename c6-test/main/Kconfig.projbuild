@@ -1,0 +1,21 @@
+menu "C6 kettle bridge"
+    config BRIDGE_MAX_CHILDREN
+        int "Default maximum Zigbee children"
+        range 0 32
+        default 0
+        help
+            The bridge remains a router. Zero disables accepting child devices.
+            A saved USB children command overrides this default.
+    config BRIDGE_RGB_ENABLED
+        bool "Enable board RGB status indication (v1.0 colors)"
+        default y
+        help
+            Original v1.0 colors and 500 ms blink phase on GPIO8.
+            Disable to clear the LED at startup and leave it off.
+    config BRIDGE_ROUTE_RECOVERY
+        bool "Enable experimental route-repair watchdog"
+        default y
+        help
+            Test-only route invalidation, rate limited to once per minute.
+            No forced rejoin, leave, stack restart or network data erase.
+endmenu
